@@ -1,6 +1,21 @@
 # Tomato Live
 Spring Boot 3 / Java 17 order dispatch, location, tracking, payment and support backend.
 
+## Run frontend and backend together
+
+```powershell
+$env:MYSQL_USER='tomato'
+$env:MYSQL_PASSWORD='change-me-db-password'
+$env:MYSQL_ROOT_PASSWORD='change-me-root-password'
+$env:JWT_SECRET='replace-with-at-least-32-byte-production-secret'
+$env:WEBHOOK_SECRET='whsec_aiopen_r2_test'
+$env:EVAL_ENABLED='true'
+docker compose -f compose.yml up --build -d
+```
+
+Open `http://localhost:5173`. The nginx frontend proxies `/api/*` and `/health`
+to the Spring Boot container.
+
 ## Submission status
 
 - Implementation repository: local until pushed to GitHub

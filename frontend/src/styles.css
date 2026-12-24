@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-tomato-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-red-100 transition hover:bg-tomato-600; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50; }
+  .nav-link { @apply inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950; }
+  .nav-link.active { @apply bg-red-50 text-tomato-600; }
+  .field-label { @apply block text-sm font-bold text-slate-700; }
+  .field-input { @apply mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-red-400 focus:ring-4 focus:ring-red-50; }
+  .field-error { @apply mt-1 block text-xs font-medium text-red-600; }
+}
+
+.hero-orb { position: absolute; border-radius: 999px; filter: blur(1px); pointer-events: none; }
+.hero-orb-one { width: 320px; height: 320px; right: -120px; top: -140px; background: radial-gradient(circle, rgba(239,68,68,.16), transparent 68%); }
+.hero-orb-two { width: 260px; height: 260px; left: -140px; bottom: -100px; background: radial-gradient(circle, rgba(251,146,60,.12), transparent 68%); }

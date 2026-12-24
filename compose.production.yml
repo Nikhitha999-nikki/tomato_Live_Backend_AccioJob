@@ -55,6 +55,15 @@ services:
       timeout: 5s
       retries: 30
 
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      app:
+        condition: service_healthy
+
 volumes:
   mysql_data:
   redis_data:
