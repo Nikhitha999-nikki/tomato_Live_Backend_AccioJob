@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Parameter;
 
 import java.util.Map;
 
@@ -18,6 +19,7 @@ public class PaymentController {
 
     @PostMapping("/api/payments/webhook")
     public Map<String, Object> webhook(
+            @Parameter(required = true, description = "Payment signature header")
             @RequestHeader(value = "X-Signature", required = false) String signature,
             @RequestBody String rawBody) {
         boolean duplicate = paymentService.process(rawBody, signature);

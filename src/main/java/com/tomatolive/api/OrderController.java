@@ -30,7 +30,7 @@ public class OrderController {
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('CUSTOMER')")
     public OrderResponse create(Authentication authentication,
-                                @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
+                                @RequestHeader(value = "Idempotency-Key", required = true) String idempotencyKey,
                                 @Valid @RequestBody CreateOrderRequest request) {
         return orderService.toResponse(orderService.create(authentication, idempotencyKey, request));
     }
