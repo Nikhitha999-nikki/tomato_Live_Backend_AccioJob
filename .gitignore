@@ -1,5 +1,9 @@
 target/
 .env
+.env.*
+!.env.example
 *.log
+*.jar
 .idea/
 .vscode/
+.DS_Store

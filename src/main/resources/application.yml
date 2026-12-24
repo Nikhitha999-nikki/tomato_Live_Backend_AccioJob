@@ -4,8 +4,8 @@ server:
 spring:
   datasource:
     url: ${MYSQL_URL:jdbc:mysql://localhost:3306/tomato_live?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
-    username: ${MYSQL_USER:tomato}
-    password: ${MYSQL_PASSWORD:tomato}
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate

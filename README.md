@@ -19,6 +19,27 @@ Spring Boot 3 / Java 17 order dispatch, location, tracking, payment and support 
 - Grounded AI support: implemented with optional Gemini formatting
 - 100-rider/300-order concurrency test: implemented and passing
 
+## Production deployment
+
+Copy `.env.example` to `.env`, replace every placeholder, then run:
+
+```powershell
+docker compose --env-file .env -f compose.production.yml up --build -d
+docker compose --env-file .env -f compose.production.yml ps
+```
+
+Required environment variables:
+
+- `MYSQL_DATABASE`
+- `MYSQL_USER`
+- `MYSQL_PASSWORD`
+- `MYSQL_ROOT_PASSWORD`
+- `JWT_SECRET`
+- `WEBHOOK_SECRET=whsec_aiopen_r2_test`
+- `EVAL_ENABLED=true`
+- `GEMINI_API_KEY` optional
+- `GEMINI_MODEL` optional
+
 ## Run with Docker Compose
 
 ```powershell

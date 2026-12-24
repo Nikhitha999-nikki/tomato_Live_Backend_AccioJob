@@ -2,10 +2,10 @@ services:
   mysql:
     image: mysql:8.0
     environment:
-      MYSQL_DATABASE: tomato_live
-      MYSQL_USER: tomato
-      MYSQL_PASSWORD: tomato
-      MYSQL_ROOT_PASSWORD: tomato-root
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-tomato_live}
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
     ports:
       - "13306:3306"
     volumes:
@@ -31,11 +31,11 @@ services:
     environment:
       PORT: 8080
       MYSQL_URL: jdbc:mysql://mysql:3306/tomato_live?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-      MYSQL_USER: tomato
-      MYSQL_PASSWORD: tomato
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
       REDIS_HOST: redis
       REDIS_PORT: 6379
-      JWT_SECRET: ${JWT_SECRET:-tomato-live-change-me-32-byte-secret}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
       WEBHOOK_SECRET: ${WEBHOOK_SECRET:-whsec_aiopen_r2_test}
       EVAL_ENABLED: ${EVAL_ENABLED:-true}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
